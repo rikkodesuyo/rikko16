@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>ガチャゲーム</title>
+
+<style>
+body{
+    font-family: sans-serif;
+    text-align:center;
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+}
+
+h1{
+    margin-top:30px;
+}
+
+#gachaButton{
+    font-size:20px;
+    padding:15px 40px;
+    border:none;
+    border-radius:10px;
+    background:gold;
+    color:black;
+    cursor:pointer;
+    margin:20px;
+}
+
+#gachaButton:hover{
+    background:orange;
+}
+
+#result{
+    font-size:28px;
+    margin:20px;
+    min-height:40px;
+}
+
+.card{
+    font-size:22px;
+    padding:20px;
+    margin:10px auto;
+    width:200px;
+    border-radius:10px;
+}
+
+.common{background:#999;}
+.rare{background:#4CAF50;}
+.super{background:#2196F3;}
+.ultra{background:#9C27B0;}
+.legend{background:gold;color:black;}
+
+#history{
+    margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ガチャゲーム✨</h1>
+
+<button id="gachaButton">ガチャを引く</button>
+
+<div id="result"></div>
+
+<h2>履歴</h2>
+<div id="history"></div>
+
+<script>
+
+const characters = [
+{ name:"スライム", rarity:1 },
+{ name:"ゴブリン", rarity:1 },
+{ name:"兵士", rarity:2 },
+{ name:"魔法使い", rarity:2 },
+{ name:"ドラゴンナイト", rarity:3 },
+{ name:"聖騎士", rarity:3 },
+{ name:"魔王", rarity:4 },
+{ name:"伝説の勇者", rarity:5 }
+];
+
+function getRarity(){
+    const r = Math.random();
+
+    if(r < 0.5) return 1;
+    if(r < 0.8) return 2;
+    if(r < 0.93) return 3;
+    if(r < 0.99) return 4;
+    return 5;
+}
+
+function rarityClass(r){
+    if(r==1) return "common";
+    if(r==2) return "rare";
+    if(r==3) return "super";
+    if(r==4) return "ultra";
+    return "legend";
+}
+
+function stars(r){
+    return "★".repeat(r);
+}
+
+document.getElementById("gachaButton").onclick = function(){
+
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "ガチャ中...";
+
+    setTimeout(()=>{
+
+        const rarity = getRarity();
+
+        const list = characters.filter(c=>c.rarity==rarity);
+        const char = list[Math.floor(Math.random()*list.length)];
+
+        resultDiv.innerHTML =
+        `<div class="card ${rarityClass(rarity)}">
+        ${stars(rarity)}<br>
+        ${char.name}
+        </div>`;
+
+        const history = document.getElementById("history");
+        const item = document.createElement("div");
+        item.textContent = `${stars(rarity)} ${char.name}`;
+        history.prepend(item);
+
+    },800);
+
+};
+
+</script>
+
+</body>
+</html>
